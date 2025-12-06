@@ -1,0 +1,48 @@
+{
+  "name": "sci-file-rename",
+  "version": "1.0.0",
+  "description": "Cross-platform batch file renaming tool",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "python-shell": "^5.0.0"
+  },
+  "build": {
+    "appId": "com.scifile.rename",
+    "productName": "Sci File Rename",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "../python_backend/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../python_backend",
+        "to": "python_backend"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
